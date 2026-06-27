@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>🎡 VEX Wheel · لیست جوایز</title>
+  <!-- Font Awesome 6 (Free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at 20% 20%, #0a1628, #0b0f1a 80%);
+      padding: 20px;
+      margin: 0;
+    }
+
+    /* کانتینر اصلی — شیشه‌ای (Glassmorphism) با تم آبی فیروزی + مشکی */
+    .wheel-card {
+      max-width: 920px;
+      width: 100%;
+      background: rgba(8, 18, 38, 0.55);
+      backdrop-filter: blur(18px) saturate(200%);
+      -webkit-backdrop-filter: blur(18px) saturate(200%);
+      border-radius: 56px 56px 40px 40px;
+      padding: 1.8rem 2rem 2.2rem;
+      box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 255, 255, 0.15);
+      border: 1px solid rgba(0, 255, 255, 0.20);
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* افکت شیشه‌ای اضافی (نور) */
+    .wheel-card::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -20%;
+      width: 180%;
+      height: 180%;
+      background: radial-gradient(circle at 30% 30%, rgba(0, 255, 255, 0.04), transparent 70%);
+      pointer-events: none;
+    }
+
+    /* هدر با آنلاین‌ها */
+    .header-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.6rem;
+      gap: 10px 15px;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.15);
+      padding-bottom: 0.9rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .title-block {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+
+    .title-block h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #9ef0ff, #4dd0e1, #00b4d8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 1px;
+      text-shadow: 0 0 25px rgba(0, 200, 255, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-block h1 i {
+      color: #4dd0e1;
+      font-size: 1.8rem;
+      filter: drop-shadow(0 0 8px #00bcd4);
+    }
+
+    .sub-vex {
+      background: rgba(0, 200, 255, 0.08);
+      backdrop-filter: blur(4px);
+      padding: 0.2rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      color: #b0e0ff;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      letter-spacing: 1px;
+      font-weight: 300;
+    }
+
+    /* باکس آنلاین – شیشه‌ای با افکت نئون */
+    .online-box {
+      background: rgba(0, 40, 60, 0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 0.4rem 1.2rem 0.4rem 0.9rem;
+      border-radius: 60px;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      box-shadow: 0 0 20px rgba(0, 200, 255, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #d4f4ff;
+      font-weight: 400;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .online-box i {
+      color: #2ef7ff;
+      font-size: 1.1rem;
+      filter: drop-shadow(0 0 6px #00e5ff);
+    }
+
+    .online-number {
+      font-weight: 700;
+      font-size: 1.3rem;
+      background: linear-gradient(135deg, #a0f0ff, #4dd0e1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      min-width: 2.8rem;
+      text-align: center;
+      letter-spacing: 1px;
+      transition: all 0.1s ease;
+    }
+
+    .online-label {
+      font-size: 0.75rem;
+      opacity: 0.7;
+      letter-spacing: 0.5px;
+    }
+
+    /* GRID جوایز – مدرن و شیشه‌ای */
+    .prize-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1.2rem;
+      margin: 1.8rem 0 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .prize-category {
+      background: rgba(6, 22, 44, 0.35);
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      border-radius: 32px;
+      padding: 1rem 0.8rem 0.9rem;
+      border: 1px solid rgba(0, 255, 255, 0.08);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(0, 255, 255, 0.02);
+      transition: 0.2s ease;
+    }
+
+    .prize-category:hover {
+      border-color: rgba(0, 255, 255, 0.25);
+      transform: translateY(-4px);
+      background: rgba(8, 30, 55, 0.5);
+      box-shadow: 0 20px 35px -14px #000000cc, 0 0 0 1px rgba(0, 230, 255, 0.2);
+    }
+
+    .cat-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #a6e6ff;
+      background: rgba(0, 30, 50, 0.35);
+      backdrop-filter: blur(4px);
+      padding: 0.2rem 0.5rem;
+      border-radius: 60px;
+      margin-bottom: 0.9rem;
+      border-left: 2px solid #00d4ff;
+      border-right: 2px solid #00d4ff;
+      letter-spacing: 0.3px;
+    }
+
+    .cat-title i {
+      color: #4dd0e1;
+      font-size: 1.1rem;
+      filter: drop-shadow(0 0 6px #00bcd4);
+    }
+
+    .prize-list {
+      list-style: none;
+      padding: 0 0.1rem;
+    }
+
+    .prize-list li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.2rem;
+      color: #d0ecff;
+      border-bottom: 1px solid rgba(0, 200, 255, 0.04);
+      transition: 0.1s;
+      font-weight: 300;
+      letter-spacing: 0.2px;
+    }
+
+    .prize-list li:last-child {
+      border-bottom: none;
+    }
+
+    .prize-list li i {
+      width: 16px;
+      color: #00d4ff;
+      font-size: 0.65rem;
+      opacity: 0.8;
+    }
+
+    .prize-list .badge {
+      background: rgba(0, 200, 255, 0.08);
+      border-radius: 30px;
+      padding: 0.05rem 0.6rem;
+      font-size: 0.7rem;
+      color: #7fcbff;
+      margin-right: auto;
+      border: 1px solid rgba(0, 255, 255, 0.05);
+    }
+
+    /* فوتر: گردونه نمایشی */
+    .footer-wheel {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      margin-top: 1.8rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(0, 255, 255, 0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-wheel span {
+      font-size: 1.3rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #9ef0ff, #00bcd4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-wheel i {
+      color: #2ef7ff;
+      font-size: 1.8rem;
+      filter: drop-shadow(0 0 18px #00bcd4);
+    }
+
+    .footer-note {
+      background: rgba(0, 40, 70, 0.25);
+      backdrop-filter: blur(6px);
+      padding: 0.2rem 1.6rem;
+      border-radius: 40px;
+      color: #aad4ff;
+      font-size: 0.85rem;
+      border: 1px solid rgba(0, 255, 255, 0.08);
+    }
+
+    /* responsive */
+    @media (max-width: 640px) {
+      .wheel-card {
+        padding: 1.2rem 1rem 1.8rem;
+        border-radius: 40px;
+      }
+      .title-block h1 {
+        font-size: 1.4rem;
+      }
+      .title-block h1 i {
+        font-size: 1.3rem;
+      }
+      .online-box {
+        font-size: 0.8rem;
+        padding: 0.3rem 0.9rem;
+      }
+      .online-number {
+        font-size: 1.1rem;
+        min-width: 2rem;
+      }
+      .prize-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 0.9rem;
+      }
+      .cat-title {
+        font-size: 0.85rem;
+      }
+      .prize-list li {
+        font-size: 0.75rem;
+        gap: 4px;
+      }
+      .footer-wheel span {
+        font-size: 1rem;
+      }
+      .footer-wheel i {
+        font-size: 1.3rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .prize-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.7rem;
+      }
+      .prize-category {
+        padding: 0.7rem 0.4rem;
+        border-radius: 24px;
+      }
+      .header-section {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .online-box {
+        align-self: flex-start;
+      }
+    }
+
+    /* افکت‌های اضافی : تار و درخشش */
+    .glow-spot {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(0, 200, 255, 0.06), transparent 70%);
+      border-radius: 50%;
+      top: -100px;
+      right: -80px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-spot2 {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(0, 255, 200, 0.03), transparent 70%);
+      bottom: -150px;
+      left: -100px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* انیمیشن ملایم برای آنلاین (فقط عدد تغییر میکنه) */
+    .pulse-online {
+      animation: softPulse 2.4s infinite ease-in-out;
+    }
+    @keyframes softPulse {
+      0% { opacity: 0.7; }
+      50% { opacity: 1; }
+      100% { opacity: 0.7; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wheel-card">
+  <!-- افکت‌های نور پس‌زمینه -->
+  <div class="glow-spot"></div>
+  <div class="glow-spot2"></div>
+
+  <!-- هدر با آنلاین شمار -->
+  <div class="header-section">
+    <div class="title-block">
+      <h1>
+        <i class="fas fa-chart-pie"></i> VEX Wheel
+      </h1>
+      <span class="sub-vex"><i class="fas fa-gem" style="color:#4dd0e1;"></i> جایزه‌ها</span>
+    </div>
+
+    <!-- باکس آنلاین (شیشه‌ای با افکت) -->
+    <div class="online-box pulse-online">
+      <i class="fas fa-user-circle"></i>
+      <span class="online-number" id="onlineCounter">12</span>
+      <span class="online-label">آنلاین</span>
+      <i class="fas fa-circle" style="color:#2ef7ff; font-size: 0.5rem; filter: drop-shadow(0 0 6px #00e5ff);"></i>
+    </div>
+  </div>
+
+  <!-- GRID جوایز (همان لیست کامل) -->
+  <div class="prize-grid">
+    <!-- 1️⃣ Discount -->
+    <div class="prize-category">
+      <div class="cat-title"><i class="fas fa-tags"></i> Special Discount</div>
+      <ul class="prize-list">
+        <li><i class="fas fa-circle"></i> ① 5% OFF <span class="badge">💸</span></li>
+        <li><i class="fas fa-circle"></i> ② 10% OFF <span class="badge">💸💸</span></li>
+        <li><i class="fas fa-circle"></i> ③ 15% OFF <span class="badge">💸💸💸</span></li>
+        <li><i class="fas fa-circle"></i> ④ 20% OFF <span class="badge">🔥</span></li>
+        <li><i class="fas fa-circle"></i> ⑤ 100% OFF <span class="badge">🎉🎁</span></li>
+      </ul>
+    </div>
+    <!-- 2️⃣ Real Followers -->
+    <div class="prize-category">
+      <div class="cat-title"><i class="fas fa-users"></i> Real Followers</div>
+      <ul class="prize-list">
+        <li><i class="fas fa-circle"></i> ① 10 <span class="badge">🤍</span></li>
+        <li><i class="fas fa-circle"></i> ② 100 <span class="badge">🤍🤍</span></li>
+        <li><i class="fas fa-circle"></i> ③ 500 <span class="badge">⭐️</span></li>
+        <li><i class="fas fa-circle"></i> ④ 1,000 <span class="badge">👑</span></li>
+        <li><i class="fas fa-circle"></i> ⑤ 2,000 <span class="badge">🚀</span></li>
+      </ul>
+    </div>
+    <!-- 3️⃣ Real Likes -->
+    <div class="prize-category">
+      <div class="cat-title"><i class="fas fa-heart"></i> Real Likes</div>
+      <ul class="prize-list">
+        <li><i class="fas fa-circle"></i> ① 50 <span class="badge">❤️</span></li>
+        <li><i class="fas fa-circle"></i> ② 200 <span class="badge">❤️❤️</span></li>
+        <li><i class="fas fa-circle"></i> ③ 500 <span class="badge">💖</span></li>
+        <li><i class="fas fa-circle"></i> ④ 1,000 <span class="badge">💥</span></li>
+        <li><i class="fas fa-circle"></i> ⑤ 5,000 <span class="badge">🔥🔥</span></li>
+      </ul>
+    </div>
+    <!-- 4️⃣ Views -->
+    <div class="prize-category">
+      <div class="cat-title"><i class="fas fa-eye"></i> Views</div>
+      <ul class="prize-list">
+        <li><i class="fas fa-circle"></i> ① 100 Post <span class="badge">👀</span></li>
+        <li><i class="fas fa-circle"></i> ② 1,000 Post <span class="badge">📈</span></li>
+        <li><i class="fas fa-circle"></i> ③ 5,000 Story <span class="badge">⚡️</span></li>
+        <li><i class="fas fa-circle"></i> ④ 10,000 Video <span class="badge">🎬</span></li>
+        <li><i class="fas fa-circle"></i> ⑤ 20,000 Reel <span class="badge">🎥✨</span></li>
+      </ul>
+    </div>
+    <!-- 5️⃣ Comments & Saves -->
+    <div class="prize-category">
+      <div class="cat-title"><i class="fas fa-comment"></i> Comments & Saves</div>
+      <ul class="prize-list">
+        <li><i class="fas fa-circle"></i> ① 10 Custom <span class="badge">💭</span></li>
+        <li><i class="fas fa-circle"></i> ② 50 Random <span class="badge">🗣️</span></li>
+        <li><i class="fas fa-circle"></i> ③ 100 Saves <span class="badge">📌</span></li>
+        <li><i class="fas fa-circle"></i> ④ 500 Saves <span class="badge">📚</span></li>
+        <li><i class="fas fa-circle"></i> ⑤ 1,000 Saves <span class="badge">🔖</span></li>
+      </ul>
+    </div>
+    <!-- 6️⃣ Special Prizes -->
+    <div class="prize-category">
+      <div class="cat-title"><i class="fas fa-crown"></i> Special Prizes</div>
+      <ul class="prize-list">
+        <li><i class="fas fa-circle"></i> ① 1-Month VIP <span class="badge">🌟</span></li>
+        <li><i class="fas fa-circle"></i> ② Lifetime VIP <span class="badge">👑♾️</span></li>
+        <li><i class="fas fa-circle"></i> ③ 50% OFF <span class="badge">💎</span></li>
+        <li><i class="fas fa-circle"></i> ④ Spin Again <span class="badge">🔄🎡</span></li>
+        <li><i class="fas fa-circle"></i> ⑤ Full Gift Pack <span class="badge">🎁✨</span></li>
+      </ul>
+    </div>
+    <!-- 7️⃣ Pooch (Joke) -->
+    <div class="prize-category">
+      <div class="cat-title"><i class="fas fa-face-grin-tears"></i> Pooch (Joke)</div>
+      <ul class="prize-list">
+        <li><i class="fas fa-circle"></i> ① VEX Pooch Classic <span class="badge">🤡</span></li>
+        <li><i class="fas fa-circle"></i> ② Nala VEX Pooch <span class="badge">🐱</span></li>
+        <li><i class="fas fa-circle"></i> ③ VOX Pooch Plus <span class="badge">💀</span></li>
+        <li><i class="fas fa-circle"></i> ④ Pooch Prime <span class="badge">🃏</span></li>
+        <li><i class="fas fa-circle"></i> ⑤ Mega Pooch Ultra <span class="badge">🤣</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- فوتر: گردونه نمایشی + متن -->
+  <div class="footer-wheel">
+    <span>
+      <i class="fas fa-circle-notch fa-spin" style="--fa-animation-duration: 7s;"></i>
+      وکس رو بچرخون و شانستو امتحان کن
+      <i class="fas fa-circle-notch fa-spin" style="--fa-animation-duration: 7s;"></i>
+    </span>
+    <div class="footer-note">
+      <i class="fas fa-gift" style="color: #4dd0e1;"></i>  لیست جوایز  <i class="fas fa-gift" style="color: #4dd0e1;"></i>
+    </div>
+  </div>
+
+  <!-- خط تزئینی -->
+  <div style="display: flex; justify-content: center; gap: 8px; margin-top: 1.2rem; opacity: 0.3;">
+    <span style="color: #00d4ff;">⬡</span>
+    <span style="color: #00d4ff;">⬡</span>
+    <span style="color: #00d4ff;">⬡</span>
+  </div>
+</div>
+
+<script>
+  (function() {
+    "use strict";
+
+    const counterEl = document.getElementById('onlineCounter');
+    if (!counterEl) return;
+
+    // بازه آنلاین: حداقل ۶، حداکثر ۱۲۰
+    const MIN_ONLINE = 6;
+    const MAX_ONLINE = 120;
+
+    // مقدار جاری
+    let current = 12; // شروع
+
+    // تابع تولید عدد تصادفی در بازه با گام‌های نرم
+    function getNewOnlineValue(prev) {
+      // تغییر بین -۳ تا +۳ (نوسان ملایم)
+      const step = Math.floor(Math.random() * 7) - 3; // -3 .. +3
+      let newVal = prev + step;
+
+      // اطمینان از قرار گرفتن در بازه
+      if (newVal < MIN_ONLINE) newVal = MIN_ONLINE + Math.floor(Math.random() * 4);
+      if (newVal > MAX_ONLINE) newVal = MAX_ONLINE - Math.floor(Math.random() * 4);
+
+      // گاهی اوقات نوسان طبیعی: اگر خیلی به مرز نزدیک شد، برگردون
+      if (newVal < MIN_ONLINE) newVal = MIN_ONLINE + 1;
+      if (newVal > MAX_ONLINE) newVal = MAX_ONLINE - 1;
+
+      return newVal;
+    }
+
+    // بروزرسانی عدد در DOM
+    function updateOnlineNumber() {
+      current = getNewOnlineValue(current);
+      counterEl.textContent = current;
+    }
+
+    // هر ۲.۵ تا ۴ ثانیه یکبار تغییر (نوسان طبیعی)
+    function scheduleNext() {
+      const delay = Math.floor(Math.random() * 1800) + 2200; // 2.2s ~ 4.0s
+      setTimeout(() => {
+        updateOnlineNumber();
+        scheduleNext();
+      }, delay);
+    }
+
+    // شروع
+    scheduleNext();
+
+    // همچنین یک بروزرسانی فوری در ابتدا (برای نمایش)
+    setTimeout(() => {
+      current = Math.floor(Math.random() * 30) + 10; // شروع بین ۱۰ تا ۴۰
+      if (current < MIN_ONLINE) current = MIN_ONLINE + 2;
+      if (current > MAX_ONLINE) current = MAX_ONLINE - 10;
+      counterEl.textContent = current;
+    }, 100);
+
+  })();
+</script>
+
+</body>
+</html>
